@@ -1,96 +1,268 @@
-# Automated CI/CD Deployment on AWS (CodePipeline, CodeBuild, CodeDeploy & Nginx)
+# 🚀 Automated CI/CD Pipeline on AWS
 
-An end-to-end automated deployment pipeline on AWS (`us-east-1`) to build, package, and deploy a static web application (`index.html`) to an Ubuntu EC2 instance running **Nginx**.
+### Continuous Integration & Continuous Deployment Using AWS CodePipeline, CodeBuild & CodeDeploy
 
-## Architecture & Pipeline Flow
+<p align="center">
+  ☁️ AWS Cloud | ⚙️ DevOps | 🔄 CI/CD | 🐧 Linux
+</p>
 
-```text
-Source Repository (CodeCommit / Git)
-        │
-        ▼
-AWS CodePipeline (ec2-wuht-cideioeoe)
-        │
-        ▼
-AWS CodeBuild (buildspec.yml)
-        │  Packages: index.html, appspec.yml, scripts/**/*
-        ▼
-AWS CodeDeploy (codepipeline-app / ec2-deploy-group)
-        │  Deploys to /usr/share/nginx/html/ & runs lifecycle hooks
-        ▼
-Ubuntu EC2 Instance + Nginx
+---
+
+## 📌 Project Overview
+
+This project demonstrates an automated **CI/CD (Continuous Integration and Continuous Deployment) pipeline** using AWS Developer Tools.
+
+The pipeline takes application source code from **AWS CodeCommit**, builds the application using **AWS CodeBuild**, and automates deployment through **AWS CodeDeploy**.
+
+The application is deployed to:
+- 🪣 Amazon S3
+- 🖥️ Ubuntu EC2 Instance running Nginx
+
+The main goal is to reduce manual deployment efforts and understand how CI/CD automation works in a real-world AWS environment.
+
+---
+
+## 🎯 Project Objectives
+
+- Implement an automated CI/CD pipeline using AWS.
+- Understand continuous integration and continuous deployment.
+- Automate application builds using AWS CodeBuild.
+- Configure deployment using AWS CodeDeploy.
+- Deploy a web application on Amazon S3 and EC2.
+- Troubleshoot deployment and server configuration issues.
+
+---
+
+## 🏗️ Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[👨‍💻 Developer] --> B[📦 AWS CodeCommit]
+    B --> C[🔄 AWS CodePipeline]
+    C --> D[⚙️ AWS CodeBuild]
+    D --> E[📋 Build Artifacts]
+    E --> F[🚀 AWS CodeDeploy]
+    F --> G[🖥️ Ubuntu EC2]
+    G --> H[🌐 Nginx Web Server]
+    F --> I[🪣 Amazon S3]
+    H --> J[👥 End Users]
+    I --> J
 ```
 
-## Project Structure
+### 🔄 CI/CD Workflow
+
+1. **Source:** Application files are stored in AWS CodeCommit.
+2. **Pipeline:** AWS CodePipeline coordinates the deployment stages.
+3. **Build:** AWS CodeBuild processes the source code using `buildspec.yml`.
+4. **Artifacts:** Application files and deployment instructions are packaged.
+5. **Deploy:** AWS CodeDeploy handles the deployment process.
+6. **Hosting:** The web application is served through Nginx on EC2 and hosted on Amazon S3.
+
+---
+
+## 🛠️ Technologies & AWS Services
+
+| Technology | Purpose |
+|---|---|
+| ☁️ AWS CodeCommit | Source code management |
+| 🔄 AWS CodePipeline | CI/CD pipeline automation |
+| ⚙️ AWS CodeBuild | Build automation |
+| 🚀 AWS CodeDeploy | Application deployment |
+| 🪣 Amazon S3 | Static website hosting / storage |
+| 🖥️ Amazon EC2 | Application hosting |
+| 🐧 Ubuntu Linux | Server operating system |
+| 🌐 Nginx | Web server |
+| 🔐 AWS IAM | Roles and permissions |
+| 📄 YAML | Build and deployment configuration |
+
+---
+
+## 📂 Project Structure
 
 ```text
-.
-├── index.html
-├── buildspec.yml
-├── appspec.yml
-├── scripts/
+codepipeline/
+│
+├── 📁 scripts/
 │   ├── install_nginx.sh
 │   └── restart_nginx.sh
-└── README.md
+│
+├── 📄 appspec.yml
+├── 📄 buildspec.yml
+└── 📄 index.html
 ```
 
-## Configuration Files
+### 📄 Important Files
 
-### 1. `buildspec.yml`
+| File | Description |
+|---|---|
+| `index.html` | Main web application |
+| `buildspec.yml` | Defines CodeBuild instructions |
+| `appspec.yml` | Defines CodeDeploy deployment configuration |
+| `install_nginx.sh` | Installs and configures Nginx |
+| `restart_nginx.sh` | Restarts the Nginx service |
 
-```yaml
-version: 0.2
+---
 
-phases:
-  build:
-    commands:
-      - echo "Build started on $(date)"
-      - echo "Preparing files for S3 and EC2 deployment..."
-artifacts:
-  files:
-    - index.html
-    - appspec.yml
-    - scripts/**/*
+## ⚙️ Implementation Steps
+
+### 1️⃣ Create AWS CodeCommit Repository
+
+- Open AWS CodeCommit.
+- Create a repository named `codepipeline`.
+- Add application source files.
+- Upload `index.html`, `buildspec.yml`, `appspec.yml`, and deployment scripts.
+
+### 2️⃣ Configure AWS CodeBuild
+
+- Create a CodeBuild project named `codepipeline`.
+- Select AWS CodeCommit as the source provider.
+- Connect the `codepipeline` repository.
+- Configure the build environment.
+- Use `buildspec.yml` for build instructions.
+- Run the build and verify its status.
+
+### 3️⃣ Configure AWS CodeDeploy
+
+- Create a CodeDeploy application.
+- Configure the deployment group for the EC2 environment.
+- Configure the EC2 instance and required IAM permissions.
+- Use `appspec.yml` to define deployment lifecycle hooks.
+- Verify the deployment status.
+
+### 4️⃣ Configure Amazon EC2
+
+- Launch an Ubuntu EC2 instance.
+- Install and configure the CodeDeploy agent.
+- Attach the required IAM instance profile.
+- Configure Nginx as the web server.
+- Verify that the application files are available in the Nginx document root.
+
+### 5️⃣ Configure AWS CodePipeline
+
+- Create a pipeline named `codepipeline`.
+- Configure CodeCommit as the source stage.
+- Configure CodeBuild as the build stage.
+- Configure CodeDeploy as the deployment stage.
+- Execute the pipeline and monitor each stage.
+
+### 6️⃣ Verify Deployment
+
+- Check the CodeBuild execution status.
+- Verify CodeDeploy deployment status.
+- Access the EC2 public IP through a browser.
+- Verify that the website loads successfully.
+- Check the Amazon S3 deployment separately.
+
+---
+
+## 📸 Project Screenshots
+
+Add your actual AWS console screenshots in this section.
+
+Create a folder named `screenshots` in your GitHub repository.
+
+```text
+📁 screenshots/
+│
+├── codecommit-repository.png
+├── codebuild-success.png
+├── codebuild-project.png
+├── codepipeline-success.png
+├── codedeploy-success.png
+└── website-output.png
 ```
 
-### 2. `appspec.yml`
+### 1. AWS CodeCommit Repository
 
-```yaml
-version: 0.0
-os: linux
-files:
-  - source: /index.html
-    destination: /usr/share/nginx/html/
-file_exists_behavior: OVERWRITE
-hooks:
-  BeforeInstall:
-    - location: scripts/install_nginx.sh
-      timeout: 300
-      runas: root
-  AfterInstall:
-    - location: scripts/restart_nginx.sh
-      timeout: 300
-      runas: root
-```
+Shows the source repository and project files.
 
-## Key Engineering & Troubleshooting Highlights
+### 2. AWS CodeBuild
 
-* **CodeDeploy Agent Authentication:** Attached an IAM instance profile role to the EC2 instance and restarted `codedeploy-agent` to resolve missing credentials.
-* **Existing File Overwrites:** Configured `file_exists_behavior: OVERWRITE` in `appspec.yml` so updates to `index.html` deploy cleanly without existing-file conflicts.
-* **Nginx `403 Forbidden` Resolution:** Identified a root directory mismatch (`directory index of "/var/www/html/" is forbidden`), updated `root` to `/usr/share/nginx/html` in the Nginx configuration (`/etc/nginx/sites-available/default` / `/etc/nginx/sites-enabled/default`), validated with `sudo nginx -t`, reloaded Nginx, and verified `HTTP/1.1 200 OK`.
-* **Lifecycle Hook Troubleshooting:** Investigated deployment lifecycle events (including `ApplicationStop`) and `/var/log/aws/codedeploy-agent/codedeploy-agent.log` to ensure smooth deployment execution.
+Shows the configured build project and successful build execution.
 
-## How to Push Updates (`index.html`)
+### 3. AWS CodeDeploy
 
-1. Update `index.html` locally.
-2. Commit and push changes to the repository:
-   ```bash
-   git add index.html
-   git commit -m "Update index.html"
-   git push
-   ```
-3. **CodePipeline** automatically triggers **Source → Build → Deploy**, updating `/usr/share/nginx/html/index.html` on the target EC2 instance.
-4. Hard-refresh the browser (`Ctrl + Shift + R` or `Cmd + Shift + R`) to verify the live changes.
+Shows the deployment configuration and successful deployment.
 
-## Security Note
+### 4. AWS CodePipeline
 
-Do not commit or publish sensitive details such as AWS Account IDs, Public IP addresses, or credentials in this repository.
+Shows the automated CI/CD pipeline execution.
+
+### 5. Website Deployment
+
+Shows the deployed website running through Nginx or Amazon S3.
+
+---
+
+## 🧰 Challenges & Troubleshooting
+
+During implementation, I worked on resolving several configuration issues:
+
+| Issue | Resolution |
+|---|---|
+| CodeDeploy agent credentials issue | Configured the required IAM instance profile and restarted the agent. |
+| Existing file overwrite conflicts | Resolved deployment file conflicts. |
+| Nginx 403 Forbidden | Corrected the Nginx document root configuration. |
+| Deployment validation | Verified the ValidateService lifecycle hook. |
+
+### ✅ Final Verification
+
+- CodeBuild build execution: **Succeeded**
+- CodeDeploy deployment: **Succeeded**
+- ValidateService lifecycle hook: **Succeeded**
+- Nginx HTTP response: **200 OK**
+
+---
+
+## 📚 Key Learnings
+
+Through this project, I gained practical experience in:
+
+- AWS Developer Tools and CI/CD concepts.
+- Source code management using CodeCommit.
+- Automated builds using CodeBuild.
+- Application deployment using CodeDeploy.
+- Pipeline orchestration using CodePipeline.
+- Linux server administration.
+- Nginx configuration and troubleshooting.
+- IAM roles and EC2 instance permissions.
+- Deployment validation and debugging.
+
+---
+
+## 🔮 Future Improvements
+
+- Integrate GitHub with AWS CI/CD.
+- Add automated testing before deployment.
+- Implement monitoring using Amazon CloudWatch.
+- Add notifications for pipeline failures.
+- Introduce separate development and production environments.
+- Improve deployment security and rollback strategies.
+
+---
+
+## 👨‍💻 Author
+
+**Shivprasad Vishwanath Suryakar**
+
+🎓 MCA Student | Aspiring DevOps Engineer | Cloud Enthusiast
+
+📍 Chhatrapati Sambhajinagar, Maharashtra, India
+
+🔗 **GitHub:** https://github.com/Shivprasad-Suryakar
+
+🔗 **LinkedIn:** https://www.linkedin.com/posts/shivprasad-suryakar-a90695292/
+
+---
+
+## ⭐ Conclusion
+
+This project helped me understand how AWS services work together to automate application build and deployment processes.
+
+It provided valuable hands-on experience with cloud infrastructure, Linux administration, AWS Developer Tools, and DevOps practices.
+
+**Learning by Building. Automating by Practicing. Growing with DevOps.** 🚀
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and connect with me!
