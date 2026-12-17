@@ -1,0 +1,12 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Build started on $(date)"
+      - echo "Preparing files for S3 and EC2 deployment..."
+artifacts:
+  files:
+    - index.html
+    - appspec.yml
+    - scripts/**/*
