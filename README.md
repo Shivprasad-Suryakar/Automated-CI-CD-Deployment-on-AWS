@@ -245,13 +245,8 @@ Through this project, I gained practical experience in:
 
 **Shivprasad Vishwanath Suryakar**
 
-🎓 MCA Student | Aspiring DevOps Engineer | Cloud Enthusiast
-
-📍 Chhatrapati Sambhajinagar, Maharashtra, India
-
-🔗 **GitHub:** https://github.com/Shivprasad-Suryakar
-
-🔗 **LinkedIn:** https://www.linkedin.com/posts/shivprasad-suryakar-a90695292/
+🔗 **LinkedIn:**[ https://www.linkedin.com/posts/shivprasad-suryakar-a90695292/
+](https://www.linkedin.com/posts/shivprasad-suryakar-a90695292_automated-cicd-on-aws-codepipeline-codedeploy-ugcPost-7539320401752088576-EiVG)
 
 ---
 
