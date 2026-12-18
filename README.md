@@ -89,6 +89,7 @@ codepipeline/
 ├── 📄 appspec.yml
 ├── 📄 buildspec.yml
 └── 📄 index.html
+└── 📄 install_codedeploy.sh
 ```
 
 ### 📄 Important Files
@@ -100,6 +101,7 @@ codepipeline/
 | `appspec.yml` | Defines CodeDeploy deployment configuration |
 | `install_nginx.sh` | Installs and configures Nginx |
 | `restart_nginx.sh` | Restarts the Nginx service |
+| `install_codedeploy.sh` | Deploy the Agent on a EC2 Instance |
 
 ---
 
@@ -128,6 +130,11 @@ codepipeline/
 - Configure the EC2 instance and required IAM permissions.
 - Use `appspec.yml` to define deployment lifecycle hooks.
 - Verify the deployment status.
+
+      chmod +x install_codedeploy.sh
+      sudo ./install_codedeploy.sh
+# If error comes go to the this directory.
+      sudo tail -n 50 /var/log/aws/codedeploy-agent/codedeploy-agent.log
 
 ### 4️⃣ Configure Amazon EC2
 
