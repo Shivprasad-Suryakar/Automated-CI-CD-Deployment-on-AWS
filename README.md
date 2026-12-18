@@ -131,10 +131,24 @@ codepipeline/
 - Use `appspec.yml` to define deployment lifecycle hooks.
 - Verify the deployment status.
 
+
+### CodeDeploy Agent Installation (`install_codedeploy.sh`)
+
+This bash script automates installing, starting, and enabling the **AWS CodeDeploy Agent** on an Ubuntu EC2 instance (`us-east-1`).
+
+- Installs required dependencies (`ruby-full` and `wget`)
+- Downloads and installs the latest CodeDeploy agent for the target region
+- Grants execute permissions and runs the installer (`chmod +x ./install && sudo ./install auto`)
+- Starts, enables, and verifies the `codedeploy-agent` service status
+
+> **Note:** Make sure the EC2 instance has an **IAM Instance Profile** attached with the required permissions to avoid `Missing credentials` errors in the agent logs.
+
       chmod +x install_codedeploy.sh
       sudo ./install_codedeploy.sh
-# If error comes go to the this directory.
-      sudo tail -n 50 /var/log/aws/codedeploy-agent/codedeploy-agent.log
+
+If error comes go to the this directory.
+         
+          sudo tail -n 50 /var/log/aws/codedeploy-agent/codedeploy-agent.log
 
 ### 4️⃣ Configure Amazon EC2
 
