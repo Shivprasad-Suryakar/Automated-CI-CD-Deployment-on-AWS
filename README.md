@@ -157,10 +157,6 @@ codepipeline/
 
 ## 📸 Project Screenshots
 
-Add your actual AWS console screenshots in this section.
-
-Create a folder named `screenshots` in your GitHub repository.
-
 ```text
 📁 screenshots/
 │
